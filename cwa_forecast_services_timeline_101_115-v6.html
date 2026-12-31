@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中央氣象署預報中心服務演進全景圖（101–115年）</title>
+  <style>
+    :root {
+      --navy: #0f4c81;
+      --navy-dark: #0a355c;
+      --blue: #0284c7;
+      --blue-light: #e0f2fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--slate-900);
+      line-height: 1.5;
+    }
+
+    /* Compact Header */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 58%, var(--blue) 100%);
+      color: var(--white);
+      padding: 1.35rem 1.5rem 1.15rem;
+      box-shadow: 0 4px 16px rgba(10, 53, 92, 0.16);
+    }
+
+    .container {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.16rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: #dbeafe;
+      margin-top: 0.18rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .kpi-strip {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .kpi-mini {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 10px;
+      padding: 0.42rem 0.85rem;
+      text-align: center;
+      min-width: 88px;
+    }
+
+    .kpi-mini .num {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .kpi-mini .lbl {
+      font-size: 0.72rem;
+      color: #dbeafe;
+    }
+
+    .print-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 0.48rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .print-btn:hover {
+      background: var(--blue-light);
+    }
+
+    /* Sticky View Tabs */
+    .toolbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .toolbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0;
+    }
+
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--slate-700);
+      padding: 0.44rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: var(--slate-100);
+      color: var(--navy);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .search-input {
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.86rem;
+      width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(2,132,199,0.12);
+    }
+
+    /* View Panels */
+    main {
+      padding: 1.15rem 0 2.5rem;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Sub-controls & Legend */
+    .sub-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .era-pills, .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .pill-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--slate-500);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.08rem 0.36rem;
+      border-radius: 4px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .b-prod { background: #dcfce7; color: #166534; }
+    .b-pilot { background: #e2e8f0; color: #334155; }
+    .b-spatial { background: #e0f2fe; color: #075985; }
+    .b-lamp { background: #fee2e2; color: #991b1b; }
+    .b-pws { background: #fef3c7; color: #92400e; }
+    .b-ai { background: #ede9fe; color: #5b21b6; }
+    .b-warn { background: #fef9c3; color: #854d0e; border: 1px solid #facc15; }
+
+    /* ==================== VIEW 1: SERVICE OVERVIEW TABLE ==================== */
+    .matrix-wrap {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      overflow-x: auto;
+      box-shadow: 0 4px 16px rgba(15, 76, 129, 0.05);
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      table-layout: fixed;
+      min-width: 1220px;
+    }
+
+    table.matrix th.lane-col {
+      width: 152px;
+      background: var(--navy-dark);
+      color: var(--white);
+      font-size: 0.82rem;
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      border-right: 2px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    table.matrix tr.era-row th.era-cell {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.38rem 0.5rem;
+      text-align: center;
+      color: var(--white);
+      border-right: 2px solid var(--white);
+    }
+
+    th.era-1 { background: #0284c7; }
+    th.era-2 { background: #0f4c81; }
+    th.era-3 { background: #0a355c; }
+
+    table.matrix tr.year-row th.yr-cell {
+      background: #f8fafc;
+      color: var(--navy);
+      padding: 0.42rem 0.2rem;
+      text-align: center;
+      border-bottom: 2px solid var(--navy);
+      border-right: 1px solid var(--slate-200);
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    table.matrix tr.year-row th.yr-cell span.ad {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--slate-500);
+      margin-top: 0.1rem;
+    }
+
+    table.matrix tr.year-row th.yr-cell.yr-115 {
+      background: #e0f2fe;
+      color: var(--navy-dark);
+    }
+
+    table.matrix th.lane-head {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      padding: 0.75rem 0.65rem;
+      text-align: left;
+      vertical-align: middle;
+      border-right: 2px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    .lane-head-inner {
+      border-left: 4px solid var(--navy);
+      padding-left: 0.55rem;
+    }
+
+    .lane-head .l-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.25;
+    }
+
+    .lane-head .l-sub {
+      font-size: 0.71rem;
+      color: var(--slate-500);
+      margin-top: 0.2rem;
+    }
+
+    table.matrix td.m-cell {
+      vertical-align: top;
+      padding: 0.42rem 0.3rem;
+      border-right: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    table.matrix td.m-cell.yr-115 {
+      background: #f0f9ff;
+    }
+
+    .event-chip {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--slate-200);
+      border-left: 3.5px solid var(--blue);
+      border-radius: 7px;
+      background: var(--white);
+      padding: 0.36rem 0.38rem;
+      margin-bottom: 0.35rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+
+    .event-chip:last-child { margin-bottom: 0; }
+
+    .event-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 76, 129, 0.14);
+      border-color: var(--blue);
+      z-index: 2;
+    }
+
+    .event-chip.lane-warning { border-left-color: var(--navy); background: #f8fafc; }
+    .event-chip.lane-pws { border-left-color: var(--amber); background: #fffdf5; }
+    .event-chip.lane-life_ai { border-left-color: var(--teal); background: #f5fefa; }
+
+    .event-chip .chip-date {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 0.12rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .event-chip .chip-title {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.28;
+      word-break: break-word;
+    }
+
+    .event-chip .chip-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.18rem;
+      margin-top: 0.22rem;
+    }
+
+    .event-chip.dimmed {
+      opacity: 0.16;
+      filter: grayscale(80%);
+    }
+
+    .event-chip.matched {
+      box-shadow: 0 0 0 2px #0284c7;
+    }
+
+    .matrix-hint {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      margin-top: 0.55rem;
+    }
+
+    /* ==================== VIEW 2: PRODUCT EVOLUTION ==================== */
+    .evo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    .evo-row {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 1rem;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
+
+    .evo-name {
+      border-left: 4px solid var(--navy);
+      padding-left: 0.65rem;
+    }
+
+    .evo-name .cat {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.03em;
+    }
+
+    .evo-name .nm {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .evo-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .evo-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: var(--navy-dark);
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .evo-node:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .evo-node.is-pilot {
+      background: #f1f5f9;
+      border-color: var(--slate-300);
+      color: var(--slate-700);
+    }
+
+    .evo-node.is-pws {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .evo-node.is-ai {
+      background: #f5f3ff;
+      border-color: #c4b5fd;
+      color: #5b21b6;
+    }
+
+    .evo-node.is-pilot:hover, .evo-node.is-pws:hover, .evo-node.is-ai:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .evo-arrow {
+      color: var(--slate-300);
+      font-weight: 900;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    .evo-row.dimmed { display: none; }
+
+    /* ==================== VIEW 3: FULL TIMELINE ==================== */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.62rem;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      width: 3px;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--navy) 100%);
+      border-radius: 2px;
+    }
+
+    .tl-year-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 0.95rem;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
+
+    .tl-year-card::before {
+      content: "";
+      position: absolute;
+      left: -1.78rem;
+      top: 1.35rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3.5px solid var(--blue);
+    }
+
+    .tl-year-card.is-115 {
+      border-left: 4px solid var(--navy);
+      background: #f0f9ff;
+    }
+
+    .tl-year-card.is-115::before {
+      border-color: var(--navy);
+      background: var(--navy);
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .yr-badge {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 0.16rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .tl-list {
+      list-style: none;
+    }
+
+    .tl-list li {
+      position: relative;
+      padding-left: 1.05rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--slate-700);
+    }
+
+    .tl-list li:last-child { margin-bottom: 0; }
+    .tl-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .tl-list strong { color: var(--slate-900); }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.3rem;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .source-pill:hover {
+      background: var(--blue-light);
+      border-color: var(--blue);
+    }
+
+    .source-pill::after { content: "↗"; font-size: 0.7rem; opacity: 0.75; }
+
+    .source-note {
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      background: var(--slate-100);
+      border: 1px dashed var(--slate-300);
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .diff-inline {
+      margin-top: 0.22rem;
+      font-size: 0.78rem;
+      color: #92400e;
+      background: #fef3c7;
+      border-left: 3px solid var(--amber);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* ==================== VIEW 4: 115 NEWS & STATS ==================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .news-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-meta { font-size: 0.78rem; color: var(--slate-500); margin-bottom: 0.3rem; }
+    .news-card h4 { font-size: 1rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .news-card p { font-size: 0.88rem; color: var(--slate-700); margin-bottom: 0.7rem; }
+    .news-link { font-size: 0.84rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+    .news-link:hover { text-decoration: underline; }
+
+    .panel-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .panel-card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .panel-card h3 span {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--slate-500);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 72px;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.86rem;
+    }
+
+    .bar-track {
+      background: var(--slate-100);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--navy));
+    }
+
+    .bar-fill.teal { background: linear-gradient(90deg, #14b8a6, #0f766e); }
+
+    .bar-val {
+      text-align: right;
+      font-weight: 800;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Compact Notes Footer Card */
+    .errata-card {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--navy);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      margin-top: 1.25rem;
+    }
+
+    .errata-card summary {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .errata-card summary::-webkit-details-marker { display: none; }
+    .errata-card summary::after { content: "展開 / 收合"; font-size: 0.78rem; font-weight: 600; opacity: 0.85; }
+
+    .errata-list {
+      padding-left: 1.25rem;
+      margin-top: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--slate-700);
+    }
+    .errata-list li { margin-bottom: 0.35rem; }
+    .errata-list a { color: var(--navy); font-weight: 600; }
+
+    /* Slide-over Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.38);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: var(--white);
+      z-index: 100;
+      box-shadow: -8px 0 32px rgba(15, 23, 42, 0.18);
+      transition: right 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open { right: 0; }
+
+    .drawer-header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .drawer-header .d-meta {
+      font-size: 0.78rem;
+      color: #bae6fd;
+      margin-bottom: 0.2rem;
+    }
+
+    .drawer-header h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .drawer-close {
+      background: rgba(255,255,255,0.16);
+      color: var(--white);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .drawer-close:hover { background: rgba(255,255,255,0.28); }
+
+    .drawer-body {
+      padding: 1.2rem 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-section {
+      margin-bottom: 1.15rem;
+    }
+
+    .drawer-section .lbl {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .drawer-section p {
+      font-size: 0.94rem;
+      color: var(--slate-900);
+      line-height: 1.65;
+    }
+
+    .drawer-diff {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+      color: #92400e;
+    }
+
+    .drawer-src-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .drawer-src-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .drawer-src-btn:hover {
+      background: var(--blue-light);
+      border-color: var(--blue);
+    }
+
+    .drawer-src-note {
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1px dashed var(--slate-300);
+      color: var(--slate-500);
+      font-size: 0.84rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--slate-500);
+      font-size: 0.8rem;
+      padding: 1.5rem 1rem 2.2rem;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    /* Print Landscape Friendly */
+    @media print {
+      @page { size: A4 landscape; margin: 10mm; }
+      .toolbar, .sub-bar, .print-btn, .drawer, .drawer-backdrop, .matrix-hint { display: none !important; }
+      header { padding: 0.8rem 1rem; }
+      .matrix-wrap { overflow: visible; box-shadow: none; }
+      table.matrix { min-width: 100%; }
+      .event-chip { break-inside: avoid; }
+    }
+
+    @media (max-width: 720px) {
+      .evo-row { grid-template-columns: 1fr; gap: 0.55rem; }
+      .search-input { width: 100%; }
+      .bar-row { grid-template-columns: 135px 1fr 62px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-row">
+      <div>
+        <div class="header-badge">交通部中央氣象署｜預報中心</div>
+        <h1>預報中心推動服務演進全景圖（101–115年）</h1>
+        <p>一頁式檢視 15 年空間精細化、時間解析度升級與災防細胞廣播（PWS）演進脈絡</p>
+      </div>
+      <div class="header-actions">
+        <div class="kpi-strip">
+          <div class="kpi-mini"><div class="num">15 年</div><div class="lbl">101–115年</div></div>
+          <div class="kpi-mini"><div class="num">29 項</div><div class="lbl">重要里程碑</div></div>
+          <div class="kpi-mini"><div class="num">11 條</div><div class="lbl">服務演化線</div></div>
+          <div class="kpi-mini"><div class="num">43 份</div><div class="lbl">官方來源連結</div></div>
+        </div>
+        <button class="print-btn" onclick="window.print()">列印／存 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="container toolbar-inner">
+      <div class="view-tabs" role="tablist">
+        <button class="tab-btn active" data-view="matrix">歷年服務總覽表</button>
+        <button class="tab-btn" data-view="evolution">服務演化路線圖</button>
+        <button class="tab-btn" data-view="timeline">完整年表（含連結）</button>
+        <button class="tab-btn" data-view="stats115">115年新聞稿與統計</button>
+      </div>
+      <input type="text" id="globalSearch" class="search-input" placeholder="搜尋：原鄉、山區暴雨、燈號、大雷雨…" />
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: SERVICE OVERVIEW TABLE ==================== -->
+    <section id="view-matrix" class="view-panel active">
+      <div class="sub-bar">
+        <div class="era-pills" id="eraPills"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="badge b-prod">正式</span> 正式上線</span>
+          <span class="legend-item"><span class="badge b-pilot">試辦</span> 試辦／擴辦</span>
+          <span class="legend-item"><span class="badge b-spatial">鄉鎮</span> 空間細化</span>
+          <span class="legend-item"><span class="badge b-lamp">燈號</span> 燈號分級</span>
+          <span class="legend-item"><span class="badge b-pws">PWS</span> 細胞廣播</span>
+          <span class="legend-item"><span class="badge b-ai">技術</span> 技術／時效</span>
+        </div>
+      </div>
+
+      <div class="matrix-wrap">
+        <table class="matrix" id="matrixTable"></table>
+      </div>
+      <div class="matrix-hint">
+        <span>提示：<strong>點擊任一方塊</strong>即可於右側展開詳細說明、日期核對備註與官方來源連結。</span>
+        <span>小螢幕可左右捲動表格，或點選上方「階段一／二／三」放大檢視。</span>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRODUCT EVOLUTION ==================== -->
+    <section id="view-evolution" class="view-panel">
+      <div class="sub-bar">
+        <div style="font-size:0.9rem;color:#334155;">
+          <strong>一列看懂單一服務升級路徑</strong>（由左至右為起步 → 試辦 → 正式 → 空間細化／PWS／技術升級）
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="badge b-pilot">灰底</span> 試辦</span>
+          <span class="legend-item"><span class="badge b-spatial">藍底</span> 一般／細化</span>
+          <span class="legend-item"><span class="badge b-pws">黃底</span> PWS／告警</span>
+          <span class="legend-item"><span class="badge b-ai">紫底</span> 技術／時效</span>
+        </div>
+      </div>
+      <div class="evo-grid" id="evoGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: FULL TIMELINE ==================== -->
+    <section id="view-timeline" class="view-panel">
+      <div class="sub-bar">
+        <div class="filter-pills" id="tlFilters">
+          <button class="pill-btn active" data-tag="all">全部顯示</button>
+          <button class="pill-btn" data-tag="spatial">空間精細化</button>
+          <button class="pill-btn" data-tag="pws">即時預警 / PWS</button>
+          <button class="pill-btn" data-tag="ai">技術 / 預報升級</button>
+          <button class="pill-btn" data-tag="life">場域 / 生活服務</button>
+        </div>
+        <button class="pill-btn" id="sortToggle">目前：新 → 舊（點此切換）</button>
+      </div>
+      <div class="timeline" id="timelineContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: 115 NEWS & STATS ==================== -->
+    <section id="view-stats115" class="view-panel">
+      <div class="panel-card">
+        <h3>115 年（2026）預報中心重點新聞稿 <span>交通部中央氣象署公開新聞稿</span></h3>
+        <div class="grid-2" id="newsGrid"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>115 年（1–11 月）一般與海域漁業預報發布量 <span>摘自《11-6 交通部業務概況報告》草稿</span></h3>
+        <div id="statsRoutine"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>115 年（1–11 月）各類特報、告警與加強作業統計 <span>摘自《11-6 交通部業務概況報告》草稿</span></h3>
+        <div id="statsWarnings"></div>
+      </div>
+    </section>
+
+    <!-- Collapsible Verification Notes (accessible in all views) -->
+    <details class="errata-card">
+      <summary>資料採用原則與版本說明（已定版口徑）</summary>
+      <ol class="errata-list">
+        <li><strong>原鄉氣象服務（原鄉部落預報）：</strong>依 <a href="https://www.cwa.gov.tw/V8/C/A/organ/WFC.html" target="_blank" rel="noopener">氣象預報中心官網</a>、<a href="https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf" target="_blank" rel="noopener">112 年預報年報</a> 及 <a href="https://www.cwa.gov.tw/Data/service/notice/download/Publish_20260126145729.pdf" target="_blank" rel="noopener">113 年預報年報</a>，補列 <strong>101 年 7 月 1 日</strong>上線之「原鄉氣象服務」（涵蓋 55 個原鄉、347 個部落）。</li>
+        <li><strong>長浪即時訊息：</strong>採 <strong>104 年 7 月 1 日</strong>正式發布。</li>
+        <li><strong>大雷雨即時訊息啟動：</strong>依 <a href="https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf" target="_blank" rel="noopener">112 年預報年報</a> 大事紀列為 <strong>104 年</strong>（另《氣象常識問答集》與單位預算文件記載為 105/5/1）。</li>
+        <li><strong>「大規模豪雨」加強作業：</strong>依 <a href="https://www.cwa.gov.tw/Data/service/notice/download/publish_20200610140806.pdf" target="_blank" rel="noopener">108 年預報年報</a> 確認於 <strong>108 年汛期</strong>正式實施（正式名稱：較大規模或較劇烈豪雨作業）。</li>
+        <li><strong>111 年兩項里程碑：</strong>氣象預報中心官網：2022/5 為「山區暴雨」服務試辦（5/31 首發）；2022/9 才是「海上颱風警報期間風雨預報」首發（見 <a href="https://www.cwa.gov.tw/V8/C/A/organ/WFC.html" target="_blank" rel="noopener">氣象預報中心官網</a>）。</li>
+        <li><strong>115 年「鄉鎮沿海大雷雨即時訊息」：</strong>採 <a href="https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20260224110618.pdf" target="_blank" rel="noopener">115/2/24 新聞稿</a> 記載之 <strong>115 年 3 月 2 日</strong>上線。</li>
+        <li><strong>移除項目：</strong>已移除非屬預報中心之「新一代颱風預報系統（AITWRF）」與「全臺 22 縣市氣候預報」。</li>
+        <li><strong>其他補充：</strong>113 年「鄉鎮逐 3 小時預報由 2 天延長為 3 天」依業務概況報告草稿併註於 113/12/10 解析度升級項；115 年 1–11 月統計數字摘自《11-6 交通部業務概況報告》草稿。</li>
+      </ol>
+    </details>
+
+  </main>
+
+  <footer>
+    資料來源：交通部中央氣象署公開新聞稿、預報年報、氣象年報、決算與預算文件、氣象預報中心官網及《11-6 交通部業務概況報告》草稿彙整
+  </footer>
+
+  <!-- Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="d-meta" id="drawerMeta"></div>
+        <h3 id="drawerTitle"></h3>
+      </div>
+      <button class="drawer-close" id="drawerClose" aria-label="關閉">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script>
+    
+const ERAS = [
+  { id: 'all', label: '全部（101–115）', years: [101,102,103,104,105,106,107,108,109,110,111,112,113,114,115] },
+  { id: 'era1', label: '階段一：鄉鎮起步（101–104）', years: [101,102,103,104] },
+  { id: 'era2', label: '階段二：告警與燈號（105–109）', years: [105,106,107,108,109] },
+  { id: 'era3', label: '階段三：細化、場域與告警（110–115）', years: [110,111,112,113,114,115] }
+];
+
+const YEAR_META = {
+  101: { ad: 2012, era: 'era1' },
+  102: { ad: 2013, era: 'era1' },
+  103: { ad: 2014, era: 'era1' },
+  104: { ad: 2015, era: 'era1' },
+  105: { ad: 2016, era: 'era2' },
+  106: { ad: 2017, era: 'era2' },
+  107: { ad: 2018, era: 'era2' },
+  108: { ad: 2019, era: 'era2' },
+  109: { ad: 2020, era: 'era2' },
+  110: { ad: 2021, era: 'era3' },
+  111: { ad: 2022, era: 'era3' },
+  112: { ad: 2023, era: 'era3' },
+  113: { ad: 2024, era: 'era3' },
+  114: { ad: 2025, era: 'era3' },
+  115: { ad: 2026, era: 'era3' }
+};
+
+const LANES = [
+  { id: 'forecast', name: '一般／海域與漁業', sub: '空間與時間解析度', color: '#0284c7', bg: '#f0f9ff' },
+  { id: 'warning',  name: '特報與燈號分級',   sub: '門檻標準與鄉鎮燈號', color: '#0f4c81', bg: '#eff6ff' },
+  { id: 'pws',      name: '即時告警／場域',   sub: '細胞廣播 PWS 推播', color: '#d97706', bg: '#fffbeb' },
+  { id: 'life_ai',  name: '生活服務／颱風預警', sub: '在地加值與預警升級', color: '#0d9488', bg: '#f0fdfa' }
+];
+
+const ITEMS = [
+  // 101
+  {
+    id: 'y101_township',
+    year: 101, ad: 2012, date: '1/1',
+    lane: 'forecast',
+    shortTitle: '鄉鎮天氣預報',
+    title: '「鄉鎮天氣預報」正式發布',
+    badges: [{ text: '正式', cls: 'b-prod' }, { text: '鄉鎮', cls: 'b-spatial' }],
+    tags: ['spatial', 'ai'],
+    summary: '每日提供全臺 22 縣市、368 鄉鎮精緻化天氣預報，開啟鄉鎮尺度服務時代（100/10/10 起試辦）。',
+    diffNote: '',
+    sources: [
+      { label: '101 年度單位決算', url: 'https://www.cwa.gov.tw/Data/service/notice/download/notice_20181211110018.pdf' },
+      { label: '鄉鎮天氣預報服務介紹', url: 'https://www.cwa.gov.tw/Data/knowledge/announce/service10.pdf' },
+      { label: '南區氣象中心研究報告', url: 'https://south.cwa.gov.tw/file-manager/%E6%AA%94%E6%A1%88%E6%87%89%E7%94%A8%E5%B0%88%E5%8D%80/%E5%8A%A0%E5%80%BC%E7%A0%94%E7%A9%B6/%E8%87%BA%E5%8D%97%E5%9C%B0%E5%8D%80%E9%84%89%E9%8E%AE%E5%A4%A9%E6%B0%A3%E9%A0%90%E5%A0%B1%E5%93%81%E8%B3%AA%E5%9B%9E%E9%A5%8B%E5%AF%A6%E4%BD%9C.pdf' }
+    ]
+  },
+  {
+    id: 'y101_fishery',
+    year: 101, ad: 2012, date: '7/1',
+    lane: 'forecast',
+    shortTitle: '漁業精緻化預報',
+    title: '「漁業精緻化預報」正式上線',
+    badges: [{ text: '正式', cls: 'b-prod' }, { text: '技術', cls: 'b-ai' }],
+    tags: ['spatial', 'ai'],
+    summary: '波浪預報改由風驅動之波浪動力模式產製。',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' }
+    ]
+  },
+  {
+    id: 'y101_indigenous',
+    year: 101, ad: 2012, date: '7/1',
+    lane: 'life_ai',
+    shortTitle: '原鄉氣象服務',
+    title: '「原鄉氣象服務」（原鄉部落預報）正式上線',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['spatial', 'life'],
+    summary: '與行政院原住民族委員會及原住民族電視臺合作推出（原民臺 7/2 配合開播），並簽署「原鄉氣象服務合作意向書」，涵蓋全國 55 個原鄉、347 個原住民部落；每日發布 4 次（05:30、11:30、17:30、23:30，實際天氣差異較大時即時更新）之精緻化 1 週天氣預報（資料同 368 鄉鎮預報），官網另設有依族別查詢之「16 族原鄉部落網頁」。',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' },
+      { label: '112 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf' },
+      { label: '113 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20260126145729.pdf' },
+      { label: '101 年度單位決算', url: 'https://www.cwa.gov.tw/Data/service/notice/download/notice_20181211110018.pdf' },
+      { label: '氣象業務白皮書', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Notice_catalog_20231026134933.pdf' },
+      { label: '原鄉部落預報產品說明 PDF', url: 'https://www.cwa.gov.tw/Data/data_catalog/1-1-3.pdf' },
+      { label: '原鄉部落現行網頁', url: 'https://www.cwa.gov.tw/V8/C/L/Tribes/index.html' },
+      { label: '氣象年報（合作意向書紀錄）', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20160408155257.pdf' },
+      { label: '行政院性別平等會文件', url: 'https://gec.ey.gov.tw/File/FEDE0FBC5C60673B?A=C' }
+    ]
+  },
+  // 102
+  {
+    id: 'y102_baoma',
+    year: 102, ad: 2013, date: '4/1',
+    lane: 'life_ai',
+    shortTitle: '天氣報馬仔',
+    title: '全國各縣市「天氣報馬仔」服務上線',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['life'],
+    summary: '提供貼近在地民眾需求之縣市天氣生活資訊。',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' },
+      { label: '瑞竣科技上線紀錄', url: 'https://www.richitech.com.tw/4798/%E7%91%9E%E7%AB%A3%E7%A7%91%E6%8A%80%E5%8D%94%E5%8A%A9%E4%B8%AD%E5%A4%AE%E6%B0%A3%E8%B1%A1%E5%B1%80%E5%9C%A8%E5%9C%B0%E5%A4%A9%E6%B0%A3%E5%A0%B1%E9%A6%AC%E4%BB%94%E4%B8%8A%E7%B7%9A%E5%B0%8D%E5%A4%96%E6%9C%8D%E5%8B%99/' }
+    ]
+  },
+  // 103
+  {
+    id: 'y103_hakka',
+    year: 103, ad: 2014, date: '4/9',
+    lane: 'life_ai',
+    shortTitle: '客庄氣象服務',
+    title: '新增「客庄氣象服務」',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['life'],
+    summary: '結合在地文化與旅遊需求，擴展特定場域精緻預報。',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' },
+      { label: '112 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf' }
+    ]
+  },
+  // 104
+  {
+    id: 'y104_swell',
+    year: 104, ad: 2015, date: '7/1',
+    lane: 'warning',
+    shortTitle: '長浪即時訊息',
+    title: '正式發布「長浪即時訊息」',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['pws'],
+    summary: '強化沿海長浪與瘋狗浪預警。',
+    diffNote: '',
+    sources: [
+      { label: '104 年度決算文件', url: 'https://www.cwa.gov.tw/Data/service/notice/download/notice_20181211110143.pdf' },
+      { label: '112 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf' }
+    ]
+  },
+  {
+    id: 'y104_thunder',
+    year: 104, ad: 2015, date: '104 年',
+    lane: 'pws',
+    shortTitle: '大雷雨即時訊息',
+    title: '啟動「大雷雨即時訊息」發布作業',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['pws'],
+    summary: '依《112 年預報年報》大事紀列為 104 年啟動，強化短延時劇烈天氣應變，為後續細胞廣播推播奠定基礎（另《氣象常識問答集》與單位預算文件記載為 105/5/1）。',
+    diffNote: '',
+    sources: [
+      { label: '112 年預報年報（大事紀）', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf' },
+      { label: '氣象常識問答集', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20200310092437.pdf' },
+      { label: '單位預算文件', url: 'https://www.cwa.gov.tw/Data/service/notice/download/notice_20180307152153.pdf' }
+    ]
+  },
+  {
+    id: 'y104_at_uv_pilot',
+    year: 104, ad: 2015, date: '12/25',
+    lane: 'life_ai',
+    shortTitle: '體感溫度／紫外線',
+    title: '「體感溫度」與「紫外線指數預報」試營運',
+    badges: [{ text: '試辦', cls: 'b-pilot' }],
+    tags: ['life'],
+    summary: '開放民眾搶先體驗體感溫度與紫外線指數預報產品（105/1/1 正式上線）。',
+    diffNote: '',
+    sources: [
+      { label: '104 年度決算文件', url: 'https://www.cwa.gov.tw/Data/service/notice/download/notice_20181211110143.pdf' }
+    ]
+  },
+  // 105
+  {
+    id: 'y105_at_uv',
+    year: 105, ad: 2016, date: '1/1',
+    lane: 'life_ai',
+    shortTitle: '體感／紫外線正式',
+    title: '「體感溫度」與「紫外線指數預報」正式上線',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['life'],
+    summary: '由試營運轉為正式對外發布之生活氣象指數預報。',
+    diffNote: '',
+    sources: [
+      { label: '決算文件', url: 'https://www.cwa.gov.tw/Data/service/notice/download/notice_20181211110143.pdf' }
+    ]
+  },
+  // 106
+  {
+    id: 'y106_thunder_pws',
+    year: 106, ad: 2017, date: '6/2',
+    lane: 'pws',
+    shortTitle: '大雷雨 PWS 首發',
+    title: '「大雷雨即時訊息」細胞廣播（PWS）首發及電視蓋臺推播',
+    badges: [{ text: 'PWS', cls: 'b-pws' }],
+    tags: ['pws'],
+    summary: '落實短延時劇烈天氣手機即時告警及電視蓋臺推播機制。',
+    diffNote: '',
+    sources: [
+      { label: '106 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20181011154932.pdf' },
+      { label: '106 年度決算文件', url: 'https://www.cwa.gov.tw/Data/service/notice/download/notice_20181211110236.pdf' },
+      { label: '氣象常識問答集', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20200310092437.pdf' }
+    ]
+  },
+  {
+    id: 'y106_tywind',
+    year: 106, ad: 2017, date: '11/1',
+    lane: 'pws',
+    shortTitle: '颱風強風告警',
+    title: '推出「颱風強風告警」災防告警細胞廣播',
+    badges: [{ text: 'PWS', cls: 'b-pws' }],
+    tags: ['pws'],
+    summary: '針對颱風近中心強陣風提供即時手機細胞廣播告警。',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' },
+      { label: 'PWS 服務說明', url: 'https://scweb.cwa.gov.tw/zh-tw/pws/info_d/2' }
+    ]
+  },
+  // 107
+  {
+    id: 'y107_custom',
+    year: 107, ad: 2018, date: '1/23',
+    lane: 'life_ai',
+    shortTitle: '客製化氣象情資',
+    title: '開發客製化氣象情資服務',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['life'],
+    summary: '貼合各部會與專業領域決策需求提供客製化情資。',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' }
+    ]
+  },
+  {
+    id: 'y107_heat',
+    year: 107, ad: 2018, date: '6/15',
+    lane: 'warning',
+    shortTitle: '高溫資訊（燈號）',
+    title: '「高溫資訊」正式上線（6/21 首發）',
+    badges: [{ text: '燈號', cls: 'b-lamp' }],
+    tags: ['pws', 'life'],
+    summary: '導入黃、橙、紅燈號分級警示（縣市尺度），強化高溫防範。',
+    diffNote: '',
+    sources: [
+      { label: '107 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20191031093849.pdf' },
+      { label: '107 年氣象年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20191206113307.pdf' },
+      { label: '112 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf' }
+    ]
+  },
+  // 108
+  {
+    id: 'y108_heavyrain',
+    year: 108, ad: 2019, date: '汛期',
+    lane: 'warning',
+    shortTitle: '「大規模豪雨」加強作業',
+    title: '汛期正式啟動「大規模豪雨」加強作業',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['pws'],
+    summary: '107 年 0823 豪雨事件後檢討建立，依《108 年預報年報》確認於 108 年汛期正式實施（正式名稱：較大規模或較劇烈豪雨作業），仿照颱風警報發布節奏，強化重大豪雨事件預報與應變支援。',
+    diffNote: '',
+    sources: [
+      { label: '108 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20200610140806.pdf' },
+      { label: 'NCDR 會議簡報', url: 'https://www.ncdr.nat.gov.tw/CEOCworkshop/cwb_1.pdf' },
+      { label: '氣象署防災應用簡報', url: 'https://246.ardswc.gov.tw/Content/WebCourse/420/3.20221025%20%E6%B0%A3%E8%B1%A1%E6%83%85%E8%B3%87%E8%88%87%E9%98%B2%E7%81%BD%E6%87%89%E7%94%A8_%E5%91%82%E5%9C%8B%E8%87%A3.pdf' }
+    ]
+  },
+  {
+    id: 'y108_cold',
+    year: 108, ad: 2019, date: '11/1',
+    lane: 'warning',
+    shortTitle: '低溫特報燈號分級',
+    title: '「低溫特報」燈號分級上線',
+    badges: [{ text: '燈號', cls: 'b-lamp' }],
+    tags: ['pws'],
+    summary: '以黃、橙、紅燈號區分不同寒冷程度與持續時間（縣市尺度）。',
+    diffNote: '',
+    sources: [
+      { label: '108 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/publish_20200610140806.pdf' }
+    ]
+  },
+  // 109
+  {
+    id: 'y109_shortrain',
+    year: 109, ad: 2020, date: '3/1',
+    lane: 'warning',
+    shortTitle: '短延時大豪雨標準',
+    title: '豪雨特報新增「短延時大豪雨」標準',
+    badges: [{ text: '門檻升級', cls: 'b-prod' }],
+    tags: ['pws'],
+    summary: '新增 3 小時累積雨量達 200 毫米標準，因應極端強降雨特性調整預警門檻。',
+    diffNote: '',
+    sources: [
+      { label: '行政院中央災害防救會報', url: 'https://cdprc.ey.gov.tw/Page/B370E7DF675168E1/01997962-ed43-4d53-b384-bf5023a0a1d3' },
+      { label: '109 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20210623094623.pdf' }
+    ]
+  },
+  {
+    id: 'y109_coastal',
+    year: 109, ad: 2020, date: '6/30',
+    lane: 'forecast',
+    shortTitle: '鄉鎮沿海預報',
+    title: '推出「鄉鎮沿海預報」服務',
+    badges: [{ text: '鄉鎮', cls: 'b-spatial' }],
+    tags: ['spatial'],
+    summary: '針對全臺濱海鄉鎮與島嶼共 120 個沿海區域提供逐 3 小時預報。',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' },
+      { label: '109 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20210623094623.pdf' },
+      { label: '高雄市災害防救白皮書', url: 'https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/398/relfile/76412/257777/30da864b-ffab-427b-8c41-1e58e719a089.pdf' }
+    ]
+  },
+  // 110
+  {
+    id: 'y110_td5d',
+    year: 110, ad: 2021, date: '5/1',
+    lane: 'life_ai',
+    shortTitle: '熱低壓 5 日預報',
+    title: '推出「熱帶性低氣壓 5 日預報」',
+    badges: [{ text: '時效延長', cls: 'b-ai' }],
+    tags: ['ai', 'pws'],
+    summary: '拉長熱帶系統發展與路徑掌握之預警時間。',
+    diffNote: '',
+    sources: [
+      { label: '110 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20220708152631.pdf' },
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' }
+    ]
+  },
+  // 111
+  {
+    id: 'y111_mtn_pilot',
+    year: 111, ad: 2022, date: '5/31',
+    lane: 'pws',
+    shortTitle: '「山區暴雨」試辦',
+    title: '「山區暴雨」服務試辦啟動（5/31 首發）',
+    badges: [{ text: '試辦', cls: 'b-pilot' }],
+    tags: ['pws', 'life'],
+    summary: '氣象預報中心官網：2022/5 為「山區暴雨」服務試辦（5/31 首發）；2022/9 才是「海上颱風警報期間風雨預報」首發',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' },
+      { label: '研討會簡報 A4-14', url: 'https://conf.cwa.gov.tw/media/cwa_past_conferences/113/113_ppt/A4-14.pdf' }
+    ]
+  },
+  {
+    id: 'y111_seawind',
+    year: 111, ad: 2022, date: '9 月',
+    lane: 'life_ai',
+    shortTitle: '海警風雨預報首發',
+    title: '「海上颱風警報期間風雨預報」首發',
+    badges: [{ text: '正式', cls: 'b-prod' }],
+    tags: ['pws'],
+    summary: '氣象預報中心官網：2022/5 為「山區暴雨」服務試辦（5/31 首發）；2022/9 才是「海上颱風警報期間風雨預報」首發',
+    diffNote: '',
+    sources: [
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' }
+    ]
+  },
+  {
+    id: 'y111_cold_town',
+    year: 111, ad: 2022, date: '11/1',
+    lane: 'warning',
+    shortTitle: '低溫鄉鎮燈號',
+    title: '「低溫特報鄉鎮燈號」上線',
+    badges: [{ text: '鄉鎮', cls: 'b-spatial' }, { text: '燈號', cls: 'b-lamp' }],
+    tags: ['spatial', 'pws'],
+    summary: '將低溫燈號由縣市尺度細化至鄉鎮尺度。',
+    diffNote: '',
+    sources: [
+      { label: '111 年氣象年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20230922095829.pdf' },
+      { label: '單位預算文件', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Notice_catalog_20240122084909.pdf' },
+      { label: '氣象預報中心官網', url: 'https://www.cwa.gov.tw/V8/C/A/organ/WFC.html' }
+    ]
+  },
+  // 112
+  {
+    id: 'y112_heat_town',
+    year: 112, ad: 2023, date: '6/15',
+    lane: 'warning',
+    shortTitle: '高溫鄉鎮燈號',
+    title: '「高溫資訊鄉鎮燈號」上線',
+    badges: [{ text: '鄉鎮', cls: 'b-spatial' }, { text: '燈號', cls: 'b-lamp' }],
+    tags: ['spatial', 'life'],
+    summary: '將高溫警示由縣市尺度細化至鄉鎮層級。',
+    diffNote: '',
+    sources: [
+      { label: '112 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf' },
+      { label: '單位預算文件', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Notice_catalog_20240122084909.pdf' }
+    ]
+  },
+  {
+    id: 'y112_mtn_exp',
+    year: 112, ad: 2023, date: '7 月',
+    lane: 'pws',
+    shortTitle: '「山區暴雨」擴大試辦',
+    title: '擴大「山區暴雨」服務試辦',
+    badges: [{ text: '試辦', cls: 'b-pilot' }],
+    tags: ['pws', 'life'],
+    summary: '擴大辦理山區溪流遊憩之天氣預報與警示資訊試辦。',
+    diffNote: '',
+    sources: [
+      { label: '113 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20260126145729.pdf' }
+    ]
+  },
+  // 113
+  {
+    id: 'y113_sea_ext',
+    year: 113, ad: 2024, date: '4/1',
+    lane: 'forecast',
+    shortTitle: '海域5日／沿海3日',
+    title: '海域與鄉鎮沿海預報時效延長',
+    badges: [{ text: '時效延長', cls: 'b-ai' }],
+    tags: ['spatial'],
+    summary: '遠海／近海預報延長至 5 日、鄉鎮沿海預報延長至 3 日（72 小時）。',
+    diffNote: '',
+    sources: [
+      { label: '112 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20240805112935.pdf' },
+      { label: '113 年氣象年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20251230142019.pdf' },
+      { label: 'LINE TODAY / Newtalk', url: 'https://today.line.me/tw/v3/article/BERPm50' }
+    ]
+  },
+  {
+    id: 'y113_mtn_prod',
+    year: 113, ad: 2024, date: '5/1',
+    lane: 'pws',
+    shortTitle: '「山區暴雨」正式上線',
+    title: '「山區暴雨」服務正式上線',
+    badges: [{ text: '正式', cls: 'b-prod' }, { text: 'PWS', cls: 'b-pws' }],
+    tags: ['pws', 'spatial', 'life'],
+    summary: '提供全臺 11 縣市 26 個溪流區未來 72 小時逐 3 小時及未來 7 日逐 12 小時天氣預報，並於短延時強降雨時發布災防告警細胞廣播。',
+    diffNote: '',
+    sources: [
+      { label: '113/4/30 新聞稿', url: 'https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20240430084030.pdf' },
+      { label: '宜蘭縣政府函轉公告', url: 'https://www-ws.e-land.gov.tw/Download.ashx?u=LzAwMS8yMDE1eWlsYW4vMjM0L1JlbEZpbGUvOTI0MC8yODUyMDAvZDI2NWNkYmMtMzlkMC00NDc3LWE4MjMtMmU0NGU5YjFlNjY5LnBkZg%3D%3D&n=Mzc2NDIwMDAwQV8xMTMwMDM4NTc3X0FUVEFDSDEucGRm' },
+      { label: '「山區暴雨」服務 Q&A', url: 'https://www.cwa.gov.tw/V8/assets/pdf/MountainStorm_QA_zhtw.pdf' }
+    ]
+  },
+  {
+    id: 'y113_res_up',
+    year: 113, ad: 2024, date: '12/10',
+    lane: 'forecast',
+    shortTitle: '逐1時溫濕／逐3時雨率',
+    title: '預報時間解析度全面升級',
+    badges: [{ text: '解析升級', cls: 'b-ai' }],
+    tags: ['spatial', 'ai'],
+    summary: '未來 1 日溫濕度提升至逐 1 小時、未來 3 日降雨機率提升至逐 3 小時（草稿另載鄉鎮逐 3 小時預報由 2 天延長為 3 天）。',
+    diffNote: '',
+    sources: [
+      { label: '113 年預報年報', url: 'https://www.cwa.gov.tw/Data/service/notice/download/Publish_20260126145729.pdf' },
+      { label: '國科會研發績效彙編', url: 'https://web.nstc.gov.tw/pla/113/attach/219/' },
+      { label: '業務概況報告草稿', url: null }
+    ]
+  },
+  // 114
+  {
+    id: 'y114_wind_town',
+    year: 114, ad: 2025, date: '3月試／12/1',
+    lane: 'warning',
+    shortTitle: '陸上強風鄉鎮燈號',
+    title: '「陸上強風特報鄉鎮燈號」上線（3月試辦、12/1正式）',
+    badges: [{ text: '鄉鎮', cls: 'b-spatial' }, { text: '燈號', cls: 'b-lamp' }],
+    tags: ['spatial', 'pws'],
+    summary: '提供更細緻的鄉鎮強風預警與燈號分級資訊，支援民眾參考與防災單位應變決策。',
+    diffNote: '',
+    sources: [
+      { label: '產品說明 PDF', url: 'https://www.cwa.gov.tw/V8/assets/pdf/StrongWind_ProductDescription.pdf?v=20221124' },
+      { label: '蘆竹區公所函轉公告', url: 'https://www.luzhu.tycg.gov.tw/News_Content.aspx?n=6606&s=1598275' },
+      { label: '業務概況報告草稿', url: null }
+    ]
+  },
+  // 115
+  {
+    id: 'y115_coast_thunder',
+    year: 115, ad: 2026, date: '3/2',
+    lane: 'pws',
+    shortTitle: '沿海大雷雨 PWS',
+    title: '「鄉鎮沿海大雷雨即時訊息」上線',
+    badges: [{ text: 'PWS', cls: 'b-pws' }],
+    tags: ['spatial', 'pws'],
+    summary: '預警範圍拓展至距岸 10 公里內沿海，強化海上移入強對流引發 9 級以上強陣風之細胞廣播警訊。',
+    diffNote: '',
+    sources: [
+      { label: '115/2/24 新聞稿', url: 'https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20260224110618.pdf' },
+      { label: '漁業廣播電臺', url: 'https://www.frs.gov.tw/view.php?theme=news_frs&subtheme=&id=14460' },
+      { label: '業務概況報告草稿', url: null }
+    ]
+  },
+  {
+    id: 'y115_giant_wave',
+    year: 115, ad: 2026, date: '7/1',
+    lane: 'pws',
+    shortTitle: '巨浪告警',
+    title: '「巨浪告警」正式上線',
+    badges: [{ text: 'PWS', cls: 'b-pws' }],
+    tags: ['pws'],
+    summary: '針對受颱風巨浪影響之鄉鎮近岸及沿海發布細胞廣播警訊，提醒民眾避免前往海邊觀浪。',
+    diffNote: '',
+    sources: [
+      { label: '115/6/30 新聞稿', url: 'https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20260630105739.pdf' },
+      { label: '業務概況報告草稿', url: null }
+    ]
+  }
+];
+
+const PRODUCT_LINES = [
+  { name: '鄉鎮一般天氣預報', category: '一般預報', steps: [{ id: 'y101_township', label: '101/1 368鄉鎮發布' }, { id: 'y113_res_up', label: '113/12 逐1h溫濕/3h雨率' }] },
+  { name: '海域與沿海預報',   category: '海域預報', steps: [{ id: 'y101_fishery', label: '101/7 漁業精緻化' }, { id: 'y109_coastal', label: '109/6 120鄉鎮沿海' }, { id: 'y113_sea_ext', label: '113/4 遠近海5日/沿海3日' }] },
+  { name: '大雷雨即時訊息',   category: '即時告警', steps: [{ id: 'y104_thunder', label: '104 年 啟動發布' }, { id: 'y106_thunder_pws', label: '106/6 PWS＋電視蓋臺' }, { id: 'y115_coast_thunder', label: '115/3 擴及距岸10km沿海' }] },
+  { name: '「山區暴雨」服務', category: '場域預警', steps: [{ id: 'y111_mtn_pilot', label: '111/5 試辦(5/31首發)' }, { id: 'y112_mtn_exp', label: '112/7 擴大試辦' }, { id: 'y113_mtn_prod', label: '113/5 正式上線(PWS)' }] },
+  { name: '高溫資訊',         category: '燈號特報', steps: [{ id: 'y107_heat', label: '107/6 縣市燈號' }, { id: 'y112_heat_town', label: '112/6 鄉鎮燈號' }] },
+  { name: '低溫特報',         category: '燈號特報', steps: [{ id: 'y108_cold', label: '108/11 縣市燈號' }, { id: 'y111_cold_town', label: '111/11 鄉鎮燈號' }] },
+  { name: '陸上強風特報',     category: '燈號特報', steps: [{ id: 'y114_wind_town', label: '114/3 試辦 → 12/1 鄉鎮燈號' }] },
+  { name: '豪大雨特報作業',   category: '災害特報', steps: [{ id: 'y108_heavyrain', label: '108汛期 「大規模豪雨」加強作業' }, { id: 'y109_shortrain', label: '109/3 短延時大豪雨標準' }] },
+  { name: '長浪與巨浪預警',   category: '沿海告警', steps: [{ id: 'y104_swell', label: '104/7 長浪即時訊息' }, { id: 'y115_giant_wave', label: '115/7 巨浪告警(PWS)' }] },
+  { name: '颱風與熱低壓預警', category: '颱風預警', steps: [{ id: 'y106_tywind', label: '106/11 颱風強風告警' }, { id: 'y110_td5d', label: '110/5 熱低壓5日預報' }, { id: 'y111_seawind', label: '111/9 海警風雨預報' }] },
+  { name: '生活與在地服務',   category: '生活加值', steps: [{ id: 'y101_indigenous', label: '101/7 原鄉氣象服務' }, { id: 'y102_baoma', label: '102/4 天氣報馬仔' }, { id: 'y103_hakka', label: '103/4 客庄氣象' }, { id: 'y104_at_uv_pilot', label: '104/12 體感/紫外線試辦' }, { id: 'y105_at_uv', label: '105/1 正式上線' }, { id: 'y107_custom', label: '107/1 客製化情資' }] }
+];
+
+const NEWS_115 = [
+  { meta: '115 年 2 月 24 日｜中象 115 字第 03 號', title: '守護沿海安全——大雷雨即時訊息擴及沿海鄉鎮', desc: '宣布將大雷雨即時訊息預警範圍拓展至距岸 10 公里內沿海鄉鎮，並針對海上移入之強對流引發 9 級以上強陣風發布細胞廣播警訊（115/3/2 正式上線）。', url: 'https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20260224110618.pdf' },
+  { meta: '115 年 6 月 30 日｜中象 115 字第 10 號', title: '聖嬰發展中，下半年鄰近臺灣颱風個數 3 至 5 個', desc: '發布 115 年颱風季展望與聖嬰現象發展評估，並公告 7/1 起於颱風警報期間新增「巨浪告警」，提供防災單位與各界參考。', url: 'https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20260630105739.pdf' },
+  { meta: '115 年 9 月 5 日｜中象 115 字第 15 號', title: '釐清 9 月 4 日基隆降雨預警情形——氣象署：多次發布豪大雨', desc: '針對極端降雨事件之預警作業時序與豪大雨特報發布情形進行對外說明與風險溝通。', url: 'https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20260905210230.pdf' },
+  { meta: '115 年 11 月 26 日｜中象 115 字第 21 號', title: '超強聖嬰持續發展，冬季氣溫正常至偏暖、雨量正常至偏多', desc: '發布 115 年冬季展望，說明超強聖嬰發展對臺灣冬季氣溫與雨量之影響預估。', url: 'https://www.cwa.gov.tw/Data/service/Newsbb/CH/Newsbb_20261126105419.pdf' }
+];
+
+const STATS_ROUTINE = [
+  { label: '全國鄉鎮市區天氣預報', value: 491648, display: '491,648' },
+  { label: '海域漁業氣象預報', value: 42752, display: '42,752' }
+];
+
+const STATS_WARNINGS = [
+  { label: '大雷雨即時天氣訊息', value: 896, display: '896' },
+  { label: '陸上強風特報', value: 716, display: '716' },
+  { label: '豪雨、大雨特報', value: 639, display: '639' },
+  { label: '高溫資訊', value: 571, display: '571' },
+  { label: '長浪即時訊息', value: 246, display: '246' },
+  { label: '低溫特報', value: 178, display: '178' },
+  { label: '濃霧特報', value: 143, display: '143' },
+  { label: '颱風警報', value: 90, display: '90' },
+  { label: '巨浪告警（115/7上線）', value: 14, display: '14' },
+  { label: '熱帶性低氣壓特報', value: 4, display: '4' },
+  { label: '較大規模／劇烈豪雨作業', value: 3, display: '3 次' },
+  { label: '即時天氣訊息', value: 1, display: '1' }
+];
+
+
+    // Lookup map
+    const ITEM_MAP = Object.fromEntries(ITEMS.map(it => [it.id, it]));
+
+    let activeView = 'matrix';
+    let activeEra = 'all';
+    let activeTag = 'all';
+    let sortDesc = true;
+    let searchKeyword = '';
+
+    // Helper: badge HTML
+    function renderBadges(badges) {
+      return (badges || []).map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join('');
+    }
+
+    function matchKeyword(it, kw) {
+      if (!kw) return true;
+      const text = [
+        it.year + '年', String(it.ad), it.date,
+        it.shortTitle, it.title, it.summary, it.diffNote,
+        (it.badges || []).map(b => b.text).join(' ')
+      ].join(' ').toLowerCase();
+      return text.includes(kw);
+    }
+
+    // ========== VIEW 1: MATRIX ==========
+    function renderEraPills() {
+      const wrap = document.getElementById('eraPills');
+      wrap.innerHTML = ERAS.map(e =>
+        `<button class="pill-btn ${e.id === activeEra ? 'active' : ''}" data-era="${e.id}">${e.label}</button>`
+      ).join('');
+      wrap.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeEra = btn.dataset.era;
+          renderEraPills();
+          renderMatrix();
+        });
+      });
+    }
+
+    function renderMatrix() {
+      const eraObj = ERAS.find(e => e.id === activeEra) || ERAS[0];
+      const years = eraObj.years;
+      const tbl = document.getElementById('matrixTable');
+
+      // Group eras for top header
+      const eraGroups = [];
+      years.forEach(y => {
+        const eId = YEAR_META[y].era;
+        if (!eraGroups.length || eraGroups[eraGroups.length - 1].id !== eId) {
+          eraGroups.push({ id: eId, span: 1 });
+        } else {
+          eraGroups[eraGroups.length - 1].span++;
+        }
+      });
+      const eraNames = {
+        era1: '階段一：鄉鎮精緻化起步（101–104）',
+        era2: '階段二：即時告警與燈號化（105–109）',
+        era3: '階段三：鄉鎮細化、場域預警與技術升級（110–115）'
+      };
+
+      let html = '<thead>';
+      html += '<tr class="era-row"><th class="lane-col" rowspan="2">服務主軸 ／ 年度</th>';
+      eraGroups.forEach(g => {
+        const cls = g.id === 'era1' ? 'era-1' : (g.id === 'era2' ? 'era-2' : 'era-3');
+        html += `<th class="era-cell ${cls}" colspan="${g.span}">${eraNames[g.id]}</th>`;
+      });
+      html += '</tr><tr class="year-row">';
+      years.forEach(y => {
+        html += `<th class="yr-cell ${y === 115 ? 'yr-115' : ''}">${y}<span class="ad">${YEAR_META[y].ad}</span></th>`;
+      });
+      html += '</tr></thead><tbody>';
+
+      LANES.forEach(lane => {
+        html += `<tr><th class="lane-head"><div class="lane-head-inner" style="border-left-color:${lane.color}">` +
+                `<div class="l-title">${lane.name}</div><div class="l-sub">${lane.sub}</div></div></th>`;
+        years.forEach(y => {
+          const cellItems = ITEMS.filter(it => it.lane === lane.id && it.year === y);
+          html += `<td class="m-cell ${y === 115 ? 'yr-115' : ''}">`;
+          cellItems.forEach(it => {
+            const isMatch = matchKeyword(it, searchKeyword);
+            const clsState = searchKeyword ? (isMatch ? 'matched' : 'dimmed') : '';
+            html += `<button class="event-chip lane-${it.lane} ${clsState}" data-id="${it.id}" title="${it.title}">` +
+                    `<div class="chip-date"><span>${it.date}</span></div>` +
+                    `<div class="chip-title">${it.shortTitle}</div>` +
+                    `<div class="chip-badges">${renderBadges(it.badges)}</div>` +
+                    `</button>`;
+          });
+          html += '</td>';
+        });
+        html += '</tr>';
+      });
+      html += '</tbody>';
+      tbl.innerHTML = html;
+
+      tbl.querySelectorAll('.event-chip').forEach(btn => {
+        btn.addEventListener('click', () => openDrawer(btn.dataset.id));
+      });
+    }
+
+    // ========== VIEW 2: PRODUCT EVOLUTION ==========
+    function renderEvolution() {
+      const grid = document.getElementById('evoGrid');
+      grid.innerHTML = PRODUCT_LINES.map(line => {
+        const rowText = (line.name + ' ' + line.category + ' ' + line.steps.map(s => {
+          const it = ITEM_MAP[s.id];
+          return s.label + ' ' + (it ? it.title + ' ' + it.summary : '');
+        }).join(' ')).toLowerCase();
+        const visible = !searchKeyword || rowText.includes(searchKeyword);
+
+        const nodesHtml = line.steps.map((s, idx) => {
+          const it = ITEM_MAP[s.id];
+          const badges = (it && it.badges) ? it.badges.map(b => b.cls) : [];
+          let cls = '';
+          if (badges.includes('b-pilot')) cls = 'is-pilot';
+          else if (badges.includes('b-pws')) cls = 'is-pws';
+          else if (badges.includes('b-ai')) cls = 'is-ai';
+          const warn = (it && it.diffNote) ? ' ⚠' : '';
+          return (idx > 0 ? '<span class="evo-arrow">➜</span>' : '') +
+                 `<button class="evo-node ${cls}" data-id="${s.id}">${s.label}${warn}</button>`;
+        }).join('');
+
+        return `<div class="evo-row ${visible ? '' : 'dimmed'}">` +
+               `<div class="evo-name"><div class="cat">${line.category}</div><div class="nm">${line.name}</div></div>` +
+               `<div class="evo-track">${nodesHtml}</div>` +
+               `</div>`;
+      }).join('');
+
+      grid.querySelectorAll('.evo-node').forEach(btn => {
+        btn.addEventListener('click', () => openDrawer(btn.dataset.id));
+      });
+    }
+
+    // ========== VIEW 3: FULL TIMELINE ==========
+    function renderTimeline() {
+      const wrap = document.getElementById('timelineContainer');
+      const years = Object.keys(YEAR_META).map(Number).sort((a, b) => sortDesc ? b - a : a - b);
+      let html = '';
+
+      years.forEach(y => {
+        const list = ITEMS.filter(it => {
+          if (it.year !== y) return false;
+          const okTag = activeTag === 'all' || (it.tags || []).includes(activeTag);
+          const okKw = matchKeyword(it, searchKeyword);
+          return okTag && okKw;
+        });
+        if (!list.length) return;
+
+        html += `<div class="tl-year-card ${y === 115 ? 'is-115' : ''}">` +
+                `<div class="tl-head"><span class="yr-badge">${y} 年（${YEAR_META[y].ad}）</span></div>` +
+                `<ul class="tl-list">`;
+        list.forEach(it => {
+          const srcHtml = (it.sources || []).map(s =>
+            s.url
+              ? `<a class="source-pill" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`
+              : `<span class="source-note">${s.label}</span>`
+          ).join('');
+          const diffHtml = it.diffNote ? `<div class="diff-inline">⚠ ${it.diffNote}</div>` : '';
+          html += `<li><strong>${it.date}｜${it.title}</strong> ${renderBadges(it.badges)}<br/>${it.summary}${diffHtml ? '<br/>' + diffHtml : ''}<div class="source-links">${srcHtml}</div></li>`;
+        });
+        html += '</ul></div>';
+      });
+
+      wrap.innerHTML = html || '<div class="panel-card" style="text-align:center;color:#64748b;">找不到符合篩選條件的里程碑</div>';
+    }
+
+    // ========== VIEW 4: 115 NEWS & STATS ==========
+    function renderStats115() {
+      document.getElementById('newsGrid').innerHTML = NEWS_115.map(n =>
+        `<div class="news-card">` +
+        `<div><div class="news-meta">${n.meta}</div><h4>${n.title}</h4><p>${n.desc}</p></div>` +
+        `<a class="news-link" href="${n.url}" target="_blank" rel="noopener">查看原始新聞稿 PDF →</a>` +
+        `</div>`
+      ).join('');
+
+      const maxR = Math.max(...STATS_ROUTINE.map(s => s.value));
+      document.getElementById('statsRoutine').innerHTML = STATS_ROUTINE.map(s =>
+        `<div class="bar-row"><div>${s.label}</div><div class="bar-track"><div class="bar-fill teal" style="width:${Math.max(4, s.value / maxR * 100)}%"></div></div><div class="bar-val">${s.display}</div></div>`
+      ).join('');
+
+      const maxW = Math.max(...STATS_WARNINGS.map(s => s.value));
+      document.getElementById('statsWarnings').innerHTML = STATS_WARNINGS.map(s =>
+        `<div class="bar-row"><div>${s.label}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(2, s.value / maxW * 100)}%"></div></div><div class="bar-val">${s.display}</div></div>`
+      ).join('');
+    }
+
+    // ========== DRAWER ==========
+    const drawer = document.getElementById('detailDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer(id) {
+      const it = ITEM_MAP[id];
+      if (!it) return;
+      const laneObj = LANES.find(l => l.id === it.lane);
+      document.getElementById('drawerMeta').textContent = `${it.year} 年（${it.ad}）· ${it.date} ｜ ${laneObj ? laneObj.name : ''}`;
+      document.getElementById('drawerTitle').textContent = it.title;
+
+      const srcHtml = (it.sources || []).map(s =>
+        s.url
+          ? `<a class="drawer-src-btn" href="${s.url}" target="_blank" rel="noopener"><span>${s.label}</span><span>↗</span></a>`
+          : `<div class="drawer-src-note">內部參考文件：${s.label}</div>`
+      ).join('');
+
+      const diffBlock = it.diffNote
+        ? `<div class="drawer-section"><div class="lbl">⚠ 日期／來源差異備註</div><div class="drawer-diff">${it.diffNote}</div></div>`
+        : '';
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="drawer-section">
+          <div class="lbl">屬性標籤</div>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">${renderBadges(it.badges)}</div>
+        </div>
+        <div class="drawer-section">
+          <div class="lbl">服務內容與說明</div>
+          <p>${it.summary}</p>
+        </div>
+        ${diffBlock}
+        <div class="drawer-section">
+          <div class="lbl">官方來源資料</div>
+          <div class="drawer-src-list">${srcHtml}</div>
+        </div>
+      `;
+
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+    // ========== TAB / FILTER / SEARCH EVENTS ==========
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        activeView = btn.dataset.view;
+        document.getElementById('view-' + activeView).classList.add('active');
+      });
+    });
+
+    document.getElementById('tlFilters').querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tlFilters .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTag = btn.dataset.tag;
+        renderTimeline();
+      });
+    });
+
+    document.getElementById('sortToggle').addEventListener('click', function() {
+      sortDesc = !sortDesc;
+      this.textContent = sortDesc ? '目前：新 → 舊（點此切換）' : '目前：舊 → 新（點此切換）';
+      renderTimeline();
+    });
+
+    document.getElementById('globalSearch').addEventListener('input', e => {
+      searchKeyword = e.target.value.trim().toLowerCase();
+      renderMatrix();
+      renderEvolution();
+      renderTimeline();
+    });
+
+    // Init
+    renderEraPills();
+    renderMatrix();
+    renderEvolution();
+    renderTimeline();
+    renderStats115();
+  </script>
+</body>
+</html>
